@@ -47,6 +47,8 @@
 		<item name="android:colorAccent">@color/nina_red</item>
 		<item name="android:textColorPrimary">@color/nina_white</item>
 		<item name="android:textColorSecondary">@color/nina_gray</item>
+		<!-- Enable Ubuntu font theme -->
+		<item name="SampleSkin_UbuntuFont">@style/SampleSkin_UbuntuFont</item>
 
 		<item name="com.maxmpz.audioplayer:navbar_elevation">8dp</item><!-- Increase elevation for navbar -->
 
@@ -831,3 +833,4 @@
 	</style>
 
 </resources>
+
