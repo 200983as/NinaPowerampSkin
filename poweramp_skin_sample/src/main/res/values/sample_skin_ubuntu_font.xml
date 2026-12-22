@@ -8,22 +8,22 @@
 <resources xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools" tools:ignore="ResourceCycle, NewApi">
 
 	<!-- Introduce some attribute for a font so we can set it for all styles we need at once. This points to xml file which includes regular/bold/italic/bold italic styles -->
-	<attr name="Ubuntu_font" format="string"/>
+	<attr name="Ubuntu_font" format="reference"/>
 
 	<style name="SampleSkin_UbuntuFont">
 		<item name="Ubuntu_font">@font/ubuntu</item>
 
-		<item name="android:textAppearance">@style/textAppearance_UbuntuFont</item><!-- Used in few places in the dialogs for a message text -->
-		<item name="android:textAppearanceButton">@style/textAppearanceButton_UbuntuFont</item><!-- Apply font for few buttons which use textAppearanceButton, e.g. dialog buttons -->
-		<item name="android:textAppearanceMediumInverse">@style/textAppearanceMediumInverse_UbuntuFont</item><!-- Used by e.g. TopListSearchEditText and other possible EditTexts -->
-		<item name="android:textAppearanceLargePopupMenu">@style/textAppearanceLargePopupMenu_UbuntuFont</item><!-- Used by some popups, like Eq Preset autocomplete -->
+		<item name="android:textAppearance">@style/textAppearance_UbuntuFont</item>
+		<item name="android:textAppearanceButton">@style/textAppearanceButton_UbuntuFont</item>
+		<item name="android:textAppearanceMediumInverse">@style/textAppearanceMediumInverse_UbuntuFont</item>
+		<item name="android:textAppearanceLargePopupMenu">@style/textAppearanceLargePopupMenu_UbuntuFont</item>
 		<item name="com.maxmpz.audioplayer:Dialog_textAppearance">@style/Dialog_textAppearance_UbuntuFont</item>
-		<item name="com.maxmpz.audioplayer:Dialog_textAppearanceSmall">@style/Dialog_textAppearanceSmall_UbuntuFont</item><!-- Used by alert dialog messages -->
+		<item name="com.maxmpz.audioplayer:Dialog_textAppearanceSmall">@style/Dialog_textAppearanceSmall_UbuntuFont</item>
 		<item name="com.maxmpz.audioplayer:HeadText">@style/HeadText_UbuntuFont</item>
 		<item name="com.maxmpz.audioplayer:SubheadText">@style/SubheadText_UbuntuFont</item>
 		<item name="com.maxmpz.audioplayer:Hint">@style/Hint_UbuntuFont</item>
 		<item name="com.maxmpz.audioplayer:AccentedText">@style/AccentedText_UbuntuFont</item>
-		<item name="com.maxmpz.audioplayer:Text">@style/Text_UbuntuFont</item><!-- NOTE: used mostly in dialogs for text -->
+		<item name="com.maxmpz.audioplayer:Text">@style/Text_UbuntuFont</item>
 		<item name="com.maxmpz.audioplayer:LargerText">@style/LargerText_UbuntuFont</item>
 
 		<item name="com.maxmpz.audioplayer:TopListScrollerView_Text">@style/TopListScrollerView_Text_UbuntuFont</item>
@@ -83,13 +83,12 @@
 		<item name="com.maxmpz.audioplayer:EqEquPresetLabel_Text">@style/EqEquPresetLabel_Text_UbuntuFont</item>
 	</style>
 
-	<!-- NOTE: this sets font for quite specific cases, like Checkboxes (in SleepTimer dialog) -->
 	<style name="textAppearance_UbuntuFont" parent="android:TextAppearance.Material">
 		<item name="android:fontFamily">?Ubuntu_font</item>
 	</style>
 	<style name="textAppearanceButton_UbuntuFont" parent="android:TextAppearance.Material.Widget.Button">
 		<item name="android:fontFamily">?Ubuntu_font</item>
-		<item name="android:textSize" tools:ignore="SpUsage">15.75dp</item><!-- NOTE: increased as no caps -->
+		<item name="android:textSize" tools:ignore="SpUsage">15.75dp</item>
 		<item name="android:textAllCaps">false</item>
 	</style>
 	<style name="textAppearanceMediumInverse_UbuntuFont" parent="android:TextAppearance.Material.Medium.Inverse">
@@ -101,7 +100,7 @@
 	<style name="Dialog_textAppearance_UbuntuFont" parent="android:TextAppearance.Material">
 		<item name="android:fontFamily">?Ubuntu_font</item>
 	</style>
-	<style name="Dialog_textAppearanceSmall_UbuntuFont" parent="android:TextAppearance.Material.Small"><!-- Plain text views, e.g. used for labels/some messages -->
+	<style name="Dialog_textAppearanceSmall_UbuntuFont" parent="android:TextAppearance.Material.Small">
 	</style>
 
 	<style name="HeadText_UbuntuFont" parent="com.maxmpz.audioplayer:HeadText">
@@ -133,7 +132,6 @@
 		<item name="android:textSize">11.7sp</item>
 	</style>
 	<style name="TopListIndexerPopupView_Text_UbuntuFont" parent="com.maxmpz.audioplayer:TopListIndexerPopupView_Text">
-		<!-- Keep default dp size as this is not strictly a text, but a popup glyph -->
 	</style>
 	<style name="TopToastTitle_Text_UbuntuFont" parent="com.maxmpz.audioplayer:TopToastTitle_Text">
 		<item name="android:fontFamily">?Ubuntu_font</item>
@@ -213,27 +211,27 @@
 	</style>
 	<style name="SeparatorWithButton_Text_UbuntuFont" parent="com.maxmpz.audioplayer:SeparatorWithButton_Text">
 		<item name="android:fontFamily">?Ubuntu_font</item>
-		<item name="android:textSize">11.5sp</item><!-- NOTE: increased as no caps -->
+		<item name="android:textSize">11.5sp</item>
 		<item name="android:textAllCaps">false</item>
 	</style>
 	<style name="BlackButton_Text_UbuntuFont" parent="com.maxmpz.audioplayer:BlackButton_Text">
 		<item name="android:fontFamily">?Ubuntu_font</item>
-		<item name="android:textSize">13.5sp</item><!-- NOTE: increased as no caps -->
+		<item name="android:textSize">13.5sp</item>
 		<item name="android:textAllCaps">false</item>
 	</style>
 	<style name="WhiteButton_Text_UbuntuFont" parent="com.maxmpz.audioplayer:WhiteButton_Text">
 		<item name="android:fontFamily">?Ubuntu_font</item>
-		<item name="android:textSize">13.5sp</item><!-- NOTE: increased as no caps -->
+		<item name="android:textSize">13.5sp</item>
 		<item name="android:textAllCaps">false</item>
 	</style>
 	<style name="WhiteStrokedListHeaderButton_Text_UbuntuFont" parent="com.maxmpz.audioplayer:WhiteStrokedListHeaderButton_Text">
 		<item name="android:fontFamily">?Ubuntu_font</item>
 		<item name="android:textSize">13.5sp</item>
-		<item name="android:textAllCaps">false</item><!-- NOTE: increased as no caps -->
+		<item name="android:textAllCaps">false</item>
 	</style>
 	<style name="ItemTextTitle_Text_UbuntuFont" parent="com.maxmpz.audioplayer:ItemTextTitle_Text">
 		<item name="android:fontFamily">?Ubuntu_font</item>
-		<item name="android:textSize">17sp</item><!-- NOTE: slightly increased vs default font -->
+		<item name="android:textSize">17sp</item>
 	</style>
 	<style name="ItemTextLine2_Text_UbuntuFont" parent="com.maxmpz.audioplayer:ItemTextLine2_Text">
 		<item name="android:fontFamily">?Ubuntu_font</item>
@@ -311,12 +309,12 @@
 	</style>
 	<style name="EqButton_Text_UbuntuFont" parent="com.maxmpz.audioplayer:EqButton_Text">
 		<item name="android:fontFamily">?Ubuntu_font</item>
-		<item name="android:textSize">12sp</item><!-- NOTE: increased as no caps -->
+		<item name="android:textSize">12sp</item>
 		<item name="android:textAllCaps">false</item>
 	</style>
 	<style name="EqEquPresetLabel_Text_UbuntuFont" parent="com.maxmpz.audioplayer:EqEquPresetLabel_Text">
 		<item name="android:fontFamily">?Ubuntu_font</item>
-		<item name="android:textSize">12sp</item><!-- NOTE: increased as no caps -->
+		<item name="android:textSize">12sp</item>
 		<item name="android:textAllCaps">false</item>
 	</style>
 </resources>
