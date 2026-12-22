@@ -1,3 +1,4 @@
+
 plugins {
     alias(libs.plugins.agp.application)
     alias(libs.plugins.kotlin.android)
@@ -14,46 +15,84 @@ android {
         versionName "1.0"
     }
 
-    // Important for skin verification. As Poweramp will check your release signature, debug builds signed with debug key won't be
-    // verified (e.g., during the development). Instead, force gradle to use release signature for the debug builds
-    //signingConfigs {
-    //    release {
-    //       ... here you have your normal release signature setup ...
-    //    }
-    //}
-    //buildTypes {
-    //  debug {
-    //        signingConfig signingConfigs.release // Here you force release signature for the debug builds
-    //  }
-    //}
+    // Important for skin verification.
+    // Poweramp checks the release signature.
+    // Debug builds signed with the debug key won't be verified.
+    // During development, you can configure debug builds
+    // to use the release signing configuration.
+
+    // signingConfigs {
+    //     release {
+    //         ... your normal release signature setup ...
+    //     }
+    // }
+
+    // buildTypes {
+    //     debug {
+    //         signingConfig signingConfigs.release
+    //     }
+    // }
 
     compileOptions {
         sourceCompatibility = JAVA_SOURCE_COMPATIBILITY
         targetCompatibility = JAVA_TARGET_COMPATIBILITY
     }
+
     lint {
         disable 'ResAuto', 'MissingTranslation', 'OnClick', 'ExtraTranslation'
     }
 
     androidResources {
+        // Load local.properties only when the file exists.
         def localProps = new Properties()
-        localProps.load(rootProject.file("local.properties").newDataInputStream())
-        def paResources = localProps['poweramp.apk'] ?: "Poweramp-build-1039-resources.zip"
-        println "Using $paResources PA resources"
+        def localPropsFile = rootProject.file("local.properties")
+
+        if (localPropsFile.exists()) {
+            localPropsFile.withInputStream {
+                localProps.load(it)
+            }
+        }
+
+        // Use build-1035 resources by default.
+        // A custom Poweramp APK/resource ZIP can be specified
+        // through poweramp.apk in local.properties.
+        def paResources = localProps.getProperty('poweramp.apk')
+                ?: "Poweramp-build-1035-resources.zip"
+
+        def paResourcesFile = rootProject.file(paResources)
+
+        if (!paResourcesFile.exists()) {
+            throw new GradleException(
+                    "Poweramp resources not found: ${paResourcesFile.absolutePath}"
+            )
+        }
+
+        println "Using Poweramp resources: ${paResourcesFile.absolutePath}"
 
         def params = []
 
-        params += ["--emit-ids", "${projectDir}/stable-ids.txt", "--package-id", "0x80",  "-I", "${projectDir}/../${paResources}"]
+        params += [
+                "--emit-ids",
+                "${projectDir}/stable-ids.txt",
+                "--package-id",
+                "0x80",
+                "-I",
+                paResourcesFile.absolutePath
+        ]
 
-        if(project.file("stable-ids.txt").exists()) {
+        if (project.file("stable-ids.txt").exists()) {
             println "Got stable-ids OK"
-            params += ["--stable-ids", "${projectDir}/stable-ids.txt"]
+            params += [
+                    "--stable-ids",
+                    "${projectDir}/stable-ids.txt"
+            ]
         } else {
             println "WARNING: no stable-ids.txt specified"
         }
 
         additionalParameters = params
     }
+
     kotlinOptions {
         jvmTarget = '17'
     }
@@ -64,3 +103,4 @@ dependencies {
     implementation libs.androidx.appcompat.resources
     implementation libs.androidx.core.ktx
 }
+
