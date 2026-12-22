@@ -51,3 +51,5 @@ jobs:
           path: poweramp_skin_sample/build/outputs/apk/debug/*.apk
           if-no-files-found: error
           retention-days: 14
+
+
