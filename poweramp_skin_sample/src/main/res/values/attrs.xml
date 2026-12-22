@@ -15,6 +15,7 @@
 	<!-- Using those attributes to set both playing and paused AA scale -->
 	<attr name="SampleSkin_ItemTrackAAImage_scene_aa_scale" format="float"/>
 	<attr name="SampleSkin_ItemTrackAAImage_scene_aa_scale_playing" format="float"/>
-    <!-- Custom font theme attributes -->
-<attr name="SampleSkin_UbuntuFont" format="reference"/>
+
+	<!-- Custom Ubuntu font theme attribute -->
+	<attr name="SampleSkin_UbuntuFont" format="reference"/>
 </resources>
