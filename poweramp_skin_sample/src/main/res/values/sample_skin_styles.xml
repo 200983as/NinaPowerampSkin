@@ -39,7 +39,14 @@
 
 		<!--<item name="com.maxmpz.audioplayer:colorBgInverse">#00f</item>--><!-- Change e.g. all background colors globally. See other color* definitions in reference_resources -->
 
-		<item name="com.maxmpz.audioplayer:colorStroke">#ddd</item><!-- Make stroked buttons much less contrasted -->
+		<!-- NINA - Red Rebellion: global dark palette -->
+		<item name="com.maxmpz.audioplayer:colorBgPrimary">@color/nina_black</item>
+		<item name="com.maxmpz.audioplayer:colorBgNavbar">@color/nina_dark</item>
+		<item name="com.maxmpz.audioplayer:colorAABgColor">@color/nina_dark</item>
+		<item name="com.maxmpz.audioplayer:colorStroke">@color/nina_divider</item>
+		<item name="android:colorAccent">@color/nina_red</item>
+		<item name="android:textColorPrimary">@color/nina_white</item>
+		<item name="android:textColorSecondary">@color/nina_gray</item>
 
 		<item name="com.maxmpz.audioplayer:navbar_elevation">8dp</item><!-- Increase elevation for navbar -->
 
@@ -290,11 +297,11 @@
 
 	<style name="ItemHeaderShuffleButton" parent="com.maxmpz.audioplayer:ItemHeaderShuffleButton">
 		<item name="android:background">@drawable/ripple_button</item>
-		<item name="com.maxmpz.audioplayer:drawableTint">#f00</item>
+		<item name="com.maxmpz.audioplayer:drawableTint">@color/nina_red</item>
 	</style>
 
 	<style name="ItemTextHeaderShuffleButton" parent="com.maxmpz.audioplayer:ItemTextHeaderShuffleButton">
-		<item name="com.maxmpz.audioplayer:drawableTint">#00f</item>
+		<item name="com.maxmpz.audioplayer:drawableTint">@color/nina_crimson</item>
 	</style>
 
 	<style name="ItemHeaderPlayButton" parent="com.maxmpz.audioplayer:ItemHeaderPlayButton">
@@ -333,10 +340,10 @@
 
 	<!-- Optional styles for color1 option, color2 option select, and bg_color popup -->
 	<style name="SampleSkin_color1">
-		<item name="android:textColorPrimary">#f00</item>
+		<item name="android:textColorPrimary">@color/nina_red</item>
 	</style>
 	<style name="SampleSkin_color_red">
-		<item name="android:textColorPrimary">#f00</item>
+		<item name="android:textColorPrimary">@color/nina_red</item>
 	</style>
 	<style name="SampleSkin_color_green">
 		<item name="android:textColorPrimary">#0f0</item>
@@ -372,7 +379,7 @@
 
 		<item name="com.maxmpz.audioplayer:navigationBarBg">#0000</item>
 
-		<item name="com.maxmpz.audioplayer:colorNavbarIcons">#7a7a7a</item><!-- Makes Poweramp navbar icons a bit more contrast for non-white backgrounds possible due to an album art -->
+		<item name="com.maxmpz.audioplayer:colorNavbarIcons">@color/nina_white</item><!-- Makes Poweramp navbar icons a bit more contrast for non-white backgrounds possible due to an album art -->
 
 		<item name="com.maxmpz.audioplayer:navbar_elevation">0dp</item><!-- Remove elevation for navbar -->
 
@@ -406,11 +413,11 @@
 
 
 	<style name="Navbar_scene_navbar_1line_sheet_transparentNavbar" parent="Navbar_scene_navbar_1line_sheet">
-		<item name="android:background">#fff</item><!-- Apply white background for scenes, so navbar has visible background in lists and when expanded -->
+		<item name="android:background">@color/nina_dark</item><!-- Dark background for scenes, so navbar remains visible in lists and when expanded -->
 		<item name="com.maxmpz.audioplayer:applyViewParams">true</item><!-- Enables background changes for scene -->
 	</style>
 	<style name="Navbar_scene_navbar_2lines_transparentNavbar" parent="Navbar_scene_navbar_2lines">
-		<item name="android:background">#fff</item>
+		<item name="android:background">@color/nina_dark</item>
 		<item name="com.maxmpz.audioplayer:applyViewParams">true</item>
 	</style>
 
@@ -420,7 +427,7 @@
 	</style>
 
 	<style name="TopFitsNavigationBarView_scenes_non_main" parent="com.maxmpz.audioplayer:TopFitsNavigationBarView_scenes_non_main">
-		<item name="android:background">#fff</item>
+		<item name="android:background">@color/nina_dark</item>
 		<item name="com.maxmpz.audioplayer:applyViewParams">true</item>
 	</style>
 
@@ -815,12 +822,12 @@
 	</style>
 
 	<style name="TopMetaInfoLabel" parent="com.maxmpz.audioplayer:TopMetaInfoLabel">
-		<item name="android:textColor">#fff</item>
+		<item name="android:textColor">@color/nina_white</item>
 	</style>
 
 	<style name="ItemTrackMenu_scene_bottom_toolbar" parent="com.maxmpz.audioplayer:ItemTrackMenu_scene_bottom_toolbar">
 		<item name="android:background">@drawable/ripple_inverse_stroke_always_rounded</item>
-		<item name="com.maxmpz.audioplayer:drawableTint">#f00</item>
+		<item name="com.maxmpz.audioplayer:drawableTint">@color/nina_red</item>
 	</style>
 
 </resources>
