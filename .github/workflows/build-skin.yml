@@ -32,12 +32,10 @@ jobs:
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
-        with:
-          cmdline-tools-version: '20.0'
 
       - name: Install Android SDK packages
         run: |
-          sdkmanager "platforms;android-36" "build-tools;36.0.0"
+          sdkmanager "platform-tools" "platforms;android-36" "build-tools;36.0.0"
 
       - name: Build NINA Skin APK
         run: |
@@ -51,5 +49,3 @@ jobs:
           path: poweramp_skin_sample/build/outputs/apk/debug/*.apk
           if-no-files-found: error
           retention-days: 14
-
-
