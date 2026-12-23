@@ -1,4 +1,3 @@
-
 plugins {
     alias(libs.plugins.agp.application)
     alias(libs.plugins.kotlin.android)
@@ -53,11 +52,11 @@ android {
             }
         }
 
-        // Use build-1035 resources by default.
+        // Use build-1039 resources by default.
         // A custom Poweramp APK/resource ZIP can be specified
         // through poweramp.apk in local.properties.
         def paResources = localProps.getProperty('poweramp.apk')
-                ?: "Poweramp-build-1035-resources.zip"
+                ?: "Poweramp-build-1039-resources.zip"
 
         def paResourcesFile = rootProject.file(paResources)
 
@@ -103,4 +102,3 @@ dependencies {
     implementation libs.androidx.appcompat.resources
     implementation libs.androidx.core.ktx
 }
-
